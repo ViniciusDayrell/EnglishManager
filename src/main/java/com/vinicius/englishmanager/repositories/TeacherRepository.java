@@ -1,0 +1,9 @@
+package com.vinicius.englishmanager.repositories;
+
+import com.vinicius.englishmanager.model.entities.Teacher;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface TeacherRepository extends JpaRepository<Teacher, Long> {
+}
