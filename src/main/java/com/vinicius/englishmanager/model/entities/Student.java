@@ -24,7 +24,7 @@ public class Student implements Serializable {
     private String email;
     private String phone;
     private LocalDate birthDate;
-    private boolean active; //Não a
+    private boolean active; //Não permite valores null
 
     public Student(){
     }

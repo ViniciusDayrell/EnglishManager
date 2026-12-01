@@ -11,7 +11,7 @@
     <groupId>com.vinicius</groupId>
     <artifactId>englishmanager</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>englishmanager</name>
+    <title>englishmanager</title>
     <description>englishmanager</description>
     <url/>
     <licenses>
