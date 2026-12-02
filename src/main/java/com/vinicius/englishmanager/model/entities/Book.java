@@ -4,7 +4,9 @@ import jakarta.persistence.*;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
 
 @Entity
 @Table(name = "tb_book")
@@ -19,6 +21,9 @@ public class Book implements Serializable {
     private Integer bookNumber;
     private String title;
     private String period;
+
+    @Transient
+    private Set<ClassGroup> classGroups = new HashSet<>();
 
     public Book(){
     }
@@ -60,6 +65,10 @@ public class Book implements Serializable {
 
     public void setPeriod(String period) {
         this.period = period;
+    }
+
+    public Set<ClassGroup> getClassGroups() {
+        return classGroups;
     }
 
     @Override

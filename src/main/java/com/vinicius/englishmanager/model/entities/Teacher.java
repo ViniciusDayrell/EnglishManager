@@ -1,10 +1,11 @@
 package com.vinicius.englishmanager.model.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.util.Objects;
+import java.util.*;
 
 @Entity
 @Table(name = "tb_teacher")
@@ -24,6 +25,10 @@ public class Teacher implements Serializable {
     private String email;
     private String phone;
     private String password;
+
+    @JsonIgnore
+    @OneToMany(mappedBy = "teacher")
+    private List<ClassGroup> classGroups = new ArrayList<>();
 
     public Teacher(){
     }
@@ -74,6 +79,10 @@ public class Teacher implements Serializable {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public List<ClassGroup> getClassGroups() {
+        return classGroups;
     }
 
     @Override
