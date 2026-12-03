@@ -1,5 +1,6 @@
 package com.vinicius.englishmanager.model.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.io.Serial;
@@ -22,7 +23,8 @@ public class Book implements Serializable {
     private String title;
     private String period;
 
-    @Transient
+    @JsonIgnore
+    @ManyToMany(mappedBy = "books")
     private Set<ClassGroup> classGroups = new HashSet<>();
 
     public Book(){

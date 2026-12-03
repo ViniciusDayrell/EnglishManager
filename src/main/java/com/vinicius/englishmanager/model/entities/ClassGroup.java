@@ -1,5 +1,6 @@
 package com.vinicius.englishmanager.model.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.io.Serial;
@@ -31,7 +32,10 @@ public class ClassGroup implements Serializable {
     @JoinColumn(name = "teacher_id")
     private Teacher teacher;
 
-    @Transient
+    @ManyToMany
+    @JoinTable(name = "tb_classgroup_book",
+            joinColumns = @JoinColumn(name = "classGroup_id"),
+            inverseJoinColumns = @JoinColumn(name = "books_id"))
     private Set<Book> books = new HashSet<>();
 
     public ClassGroup(){

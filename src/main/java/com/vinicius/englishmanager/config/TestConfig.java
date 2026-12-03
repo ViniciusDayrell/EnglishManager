@@ -50,5 +50,10 @@ public class TestConfig implements CommandLineRunner {
         studentRepository.saveAll(Arrays.asList(s1, s2));
         bookRepository.saveAll(Arrays.asList(b1, b2));
         classGroupRepository.saveAll(Arrays.asList(cg1, cg2));
+
+        cg1.getBooks().add(b1);
+        cg2.getBooks().add(b2);
+
+        classGroupRepository.saveAll(Arrays.asList(cg1, cg2));
     }
 }
