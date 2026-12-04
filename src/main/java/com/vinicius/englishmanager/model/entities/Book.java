@@ -24,8 +24,8 @@ public class Book implements Serializable {
     private String period;
 
     @JsonIgnore
-    @ManyToMany(mappedBy = "books")
-    private Set<ClassGroup> classGroups = new HashSet<>();
+    @OneToMany(mappedBy = "book")
+    private Set<ClassGroupBook> classGroups = new HashSet<>();
 
     public Book(){
     }
@@ -69,7 +69,7 @@ public class Book implements Serializable {
         this.period = period;
     }
 
-    public Set<ClassGroup> getClassGroups() {
+    public Set<ClassGroupBook> getClassGroups() {
         return classGroups;
     }
 
