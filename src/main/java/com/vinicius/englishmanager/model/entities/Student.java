@@ -1,11 +1,14 @@
 package com.vinicius.englishmanager.model.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
 
 @Entity
 @Table(name = "tb_student")
@@ -25,6 +28,10 @@ public class Student implements Serializable {
     private String phone;
     private LocalDate birthDate;
     private boolean active; //Não permite valores null
+
+    @JsonIgnore
+    @OneToMany(mappedBy = "student")
+    private Set<Contract> contracts = new HashSet<>();
 
     public Student(){
     }
@@ -84,6 +91,10 @@ public class Student implements Serializable {
 
     public void setActive(Boolean active) {
         this.active = active;
+    }
+
+    public Set<Contract> getContracts() {
+        return contracts;
     }
 
     @Override

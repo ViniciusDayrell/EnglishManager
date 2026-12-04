@@ -10,7 +10,7 @@ import java.util.Objects;
 import java.util.Set;
 
 @Entity
-@Table(name = "tb_classgroup")
+@Table(name = "tb_classGroup")
 public class ClassGroup implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
@@ -33,6 +33,9 @@ public class ClassGroup implements Serializable {
 
     @OneToMany(mappedBy = "classGroup")
     private Set<ClassGroupBook> classGroupBooks = new HashSet<>();
+
+    @OneToMany(mappedBy = "classGroup")
+    private Set<Contract> contracts = new HashSet<>();
 
     public ClassGroup(){
     }
@@ -96,6 +99,10 @@ public class ClassGroup implements Serializable {
 
     public Set<ClassGroupBook> getBooks() {
         return classGroupBooks;
+    }
+
+    public Set<Contract> getContracts() {
+        return contracts;
     }
 
     @Override
